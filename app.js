@@ -22,7 +22,7 @@ function parse(text) {
 // ---- 参考值（典型值）----
 const REFS = {
   abs: [
-    { f: 55, label: 'Supply Air SP' }, { f: 180, label: 'HTG Supply SP' },
+    { f: 55, label: 'Supply Air SP' }, { f: 160, label: 'HTG Supply SP' },
     { f: 140, label: 'DHW Supply SP' }, { c: 22, label: 'Room Typical' },
     { c: -20, label: 'GTA Winter Design' }, { c: 15, label: 'Heating Trigger Temp' },
   ],
