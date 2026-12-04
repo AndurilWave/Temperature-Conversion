@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>温度转换</title>
-  <meta name="description" content="°C ⇄ °F 温度与温差（ΔT）转换，离线可用">
+  <title>Temp Converter</title>
+  <meta name="description" content="°C ⇄ °F temperature and ΔT converter, works offline">
   <meta name="theme-color" content="#F4F5F7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0E1014" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="温度转换">
+  <meta name="apple-mobile-web-app-title" content="Temp Convert">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -19,28 +19,28 @@
 <body>
   <main class="app">
     <header class="top">
-      <h1>温度转换</h1>
+      <h1>Temp Converter</h1>
       <span class="muted small">°C ⇄ °F</span>
     </header>
 
-    <div class="seg" role="group" aria-label="转换模式">
-      <button type="button" id="modeAbs" aria-pressed="true">温度</button>
-      <button type="button" id="modeDelta" aria-pressed="false">温差 ΔT</button>
+    <div class="seg" role="group" aria-label="Conversion mode">
+      <button type="button" id="modeAbs" aria-pressed="true">Temperature</button>
+      <button type="button" id="modeDelta" aria-pressed="false">Delta (ΔT)</button>
     </div>
 
     <section class="fields">
       <div class="card c active" id="cardC">
-        <label for="inC" id="labelC">摄氏度 °C</label>
+        <label for="inC" id="labelC">Celsius °C</label>
         <div class="row">
           <input id="inC" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="22">
-          <button type="button" class="neg" id="negC" aria-label="切换 °C 正负号">±</button>
+          <button type="button" class="neg" id="negC" aria-label="Toggle sign of °C">±</button>
         </div>
       </div>
       <div class="card f" id="cardF">
-        <label for="inF" id="labelF">华氏度 °F</label>
+        <label for="inF" id="labelF">Fahrenheit °F</label>
         <div class="row">
           <input id="inF" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="71.6">
-          <button type="button" class="neg" id="negF" aria-label="切换 °F 正负号">±</button>
+          <button type="button" class="neg" id="negF" aria-label="Toggle sign of °F">±</button>
         </div>
       </div>
     </section>
@@ -48,17 +48,17 @@
     <section class="info muted small" aria-live="polite">
       <div id="formula" class="num">°F = °C × 9/5 + 32</div>
       <div id="kelvin" class="num">K = 295.15</div>
-      <div id="deltaNote" hidden>温差换算不加 32，用于 supply / return ΔT、offset、deadband</div>
+      <div id="deltaNote" hidden>ΔT conversion: ×1.8, no +32. Use for supply/return ΔT, offsets and deadbands.</div>
     </section>
 
     <section class="refs">
-      <h2 class="muted small">常用参考值（典型值，点击填入）</h2>
+      <h2 class="muted small">Quick Reference (tap to fill)</h2>
       <div class="grid" id="refs"></div>
     </section>
 
     <footer class="status muted" id="status">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-      <span id="statusText">正在准备离线缓存…</span>
+      <span id="statusText">Preparing offline cache…</span>
     </footer>
   </main>
   <script src="app.js"></script>

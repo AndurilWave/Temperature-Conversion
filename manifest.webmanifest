@@ -1,8 +1,8 @@
 {
-  "name": "温度转换 °C ⇄ °F",
-  "short_name": "温度转换",
-  "description": "°C ⇄ °F 温度与温差（ΔT）转换，离线可用",
-  "lang": "zh-CN",
+  "name": "Temp Converter °C ⇄ °F",
+  "short_name": "Temp Convert",
+  "description": "°C ⇄ °F temperature and ΔT converter, works offline",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

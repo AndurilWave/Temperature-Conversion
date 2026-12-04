@@ -22,16 +22,15 @@ function parse(text) {
 // ---- 参考值（典型值）----
 const REFS = {
   abs: [
-    { c: 0, label: '冰点' }, { c: 100, label: '沸点' },
-    { f: 55, label: 'Supply air' }, { f: 72, label: 'Zone setpoint' },
-    { f: 44, label: 'CHW supply' }, { f: 180, label: 'HW supply' },
-    { c: 22, label: '室温' }, { c: -20, label: '安大略冬季' },
+    { f: 55, label: 'Supply Air SP' }, { f: 180, label: 'HTG Supply SP' },
+    { f: 140, label: 'DHW Supply SP' }, { c: 22, label: 'Room Typical' },
+    { c: -20, label: 'GTA Winter Design' }, { c: 15, label: 'Heating Trigger Temp' },
   ],
   delta: [
-    { c: 1, label: '1 K 温差' }, { c: 5, label: '5 K 温差' },
+    { c: 1, label: '1 K difference' }, { c: 5, label: '5 K difference' },
     { f: 1, label: 'Deadband 1°F' }, { f: 2, label: 'Setpoint offset' },
     { f: 10, label: 'CHW ΔT' }, { f: 20, label: 'HW ΔT' },
-    { f: 20, label: 'Air-side ΔT' }, { c: 10, label: '10 K 温差' },
+    { f: 20, label: 'Air-side ΔT' }, { c: 10, label: '10 K difference' },
   ],
 };
 
@@ -119,8 +118,8 @@ function setMode(mode) {
   const isAbs = mode === 'abs';
   el.modeAbs.setAttribute('aria-pressed', String(isAbs));
   el.modeDelta.setAttribute('aria-pressed', String(!isAbs));
-  el.labelC.textContent = isAbs ? '摄氏度 °C' : '温差 Δ°C';
-  el.labelF.textContent = isAbs ? '华氏度 °F' : '温差 Δ°F';
+  el.labelC.textContent = isAbs ? 'Celsius °C' : 'Delta Δ°C';
+  el.labelF.textContent = isAbs ? 'Fahrenheit °F' : 'Delta Δ°F';
   el.formula.textContent = isAbs ? '°F = °C × 9/5 + 32' : 'Δ°F = Δ°C × 1.8';
   el.kelvin.hidden = !isAbs;
   el.deltaNote.hidden = isAbs;
@@ -144,8 +143,8 @@ setMode('abs');
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js')
     .then(() => navigator.serviceWorker.ready)
-    .then(() => { el.statusText.textContent = '离线可用'; })
-    .catch(() => { el.statusText.textContent = '离线缓存不可用'; });
+    .then(() => { el.statusText.textContent = 'Available offline'; })
+    .catch(() => { el.statusText.textContent = 'Offline cache unavailable'; });
 } else {
-  el.statusText.textContent = '此浏览器不支持离线缓存';
+  el.statusText.textContent = 'Offline not supported in this browser';
 }

@@ -1,5 +1,5 @@
 // 每次发布新版本时修改 VERSION，旧缓存会在 activate 时被清掉
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.0.1';
 const CACHE = 'temp-convert-' + VERSION;
 
 const ASSETS = [
