@@ -57,7 +57,7 @@ h2 { margin: 0; font-weight: 600; }
 .small { font-size: 13px; }
 .num { font-variant-numeric: tabular-nums; }
 
-/* 模式切换 */
+/* Mode switch */
 .seg {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -82,7 +82,7 @@ h2 { margin: 0; font-weight: 600; }
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
-/* 输入卡片 */
+/* Input cards */
 .fields { display: flex; flex-direction: column; gap: 10px; }
 .card {
   padding: 14px 16px;
@@ -126,7 +126,7 @@ h2 { margin: 0; font-weight: 600; }
 
 .info { display: flex; flex-direction: column; gap: 4px; }
 
-/* 参考值 */
+/* Quick reference */
 .refs { display: flex; flex-direction: column; gap: 10px; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .grid button {

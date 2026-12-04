@@ -1,4 +1,4 @@
-// 每次发布新版本时修改 VERSION，旧缓存会在 activate 时被清掉
+// Change VERSION on every release; old caches are deleted on activate
 const VERSION = 'v1.0.2';
 const CACHE = 'temp-convert-' + VERSION;
 
@@ -34,7 +34,7 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// 缓存优先：离线时直接从缓存返回；页面导航请求兜底返回 index.html
+// Cache first: serve from cache when offline; navigation requests fall back to index.html
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;

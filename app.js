@@ -1,11 +1,11 @@
 'use strict';
 
-// ---- 换算 ----
-// 温度：°F = °C × 9/5 + 32    温差：Δ°F = Δ°C × 9/5（不加 32）
+// ---- Conversion ----
+// Temperature: °F = °C × 9/5 + 32    Delta: Δ°F = Δ°C × 9/5 (no +32)
 const toF = (c, mode) => (mode === 'abs' ? c * 9 / 5 + 32 : c * 9 / 5);
 const toC = (f, mode) => (mode === 'abs' ? (f - 32) * 5 / 9 : f * 5 / 9);
 
-// 保留 2 位小数，去掉多余的 0，避免显示 -0
+// Round to 2 decimals, drop trailing zeros, never show -0
 function fmt(n) {
   if (!Number.isFinite(n)) return '';
   let r = Math.round(n * 100) / 100;
@@ -13,13 +13,13 @@ function fmt(n) {
   return String(r);
 }
 
-// 只接受完整数字；"-"、"."、"" 等中间输入状态返回 NaN
+// Accept complete numbers only; partial input such as "-", "." or "" returns NaN
 function parse(text) {
   const s = text.trim().replace(',', '.');
   return /^-?(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN;
 }
 
-// ---- 参考值（典型值）----
+// ---- Quick reference values (typical) ----
 const REFS = {
   abs: [
     { f: 55, label: 'Supply Air SP' }, { f: 160, label: 'HTG Supply SP' },
@@ -34,7 +34,7 @@ const REFS = {
   ],
 };
 
-// ---- 状态与元素 ----
+// ---- State and elements ----
 const $ = (id) => document.getElementById(id);
 const el = {
   inC: $('inC'), inF: $('inF'), cardC: $('cardC'), cardF: $('cardF'),
@@ -54,12 +54,12 @@ function setActive(which) {
   el.cardF.classList.toggle('active', which === 'f');
 }
 
-// K 用未四舍五入的 °C 精确值计算
+// Kelvin is computed from the unrounded °C value
 function updateKelvin(cExact) {
   el.kelvin.textContent = 'K = ' + (Number.isNaN(cExact) ? '—' : fmt(cExact + 273.15));
 }
 
-// 从某一侧重新计算另一侧（不改写正在编辑的输入框）
+// Recalculate the other side from one side (never rewrites the field being edited)
 function recalc(from) {
   let c;
   if (from === 'c') {
@@ -124,10 +124,10 @@ function setMode(mode) {
   el.kelvin.hidden = !isAbs;
   el.deltaNote.hidden = isAbs;
   renderRefs();
-  recalc(state.last); // 以最后编辑的一侧为准重新换算
+  recalc(state.last); // Recalculate from the last edited side
 }
 
-// ---- 事件绑定 ----
+// ---- Event bindings ----
 el.inC.addEventListener('input', () => onInput('c'));
 el.inF.addEventListener('input', () => onInput('f'));
 el.inC.addEventListener('focus', () => setActive('c'));
@@ -139,7 +139,7 @@ el.modeDelta.addEventListener('click', () => setMode('delta'));
 
 setMode('abs');
 
-// ---- 离线：注册 Service Worker ----
+// ---- Offline: register the service worker ----
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js')
     .then(() => navigator.serviceWorker.ready)

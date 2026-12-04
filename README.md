@@ -1,3 +1,3 @@
 # Temperature Conversion
 
-°C ⇄ °F 温度 / 温差 (ΔT) 转换 PWA，支持离线使用，可添加到 Android 与 iPhone 主屏幕。
+°C ⇄ °F temperature and ΔT converter. An offline-capable PWA that can be added to the home screen on Android and iPhone.
